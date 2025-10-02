@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>متجر رايزو — اهلا</title>
+  <!-- ✅ Website Icon -->
+  <link rel="icon" type="image/png" href="Gemini_Generated_Image_y9ugncy9ugncy9ug.png" />
+  <style>
+    :root{--accent:#6b46c1;--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#071022 0%, #081426 100%);color:#e6eef6}
+    .container{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    h1{font-size:22px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .panel{background:rgba(255,255,255,0.03);border-radius:12px;padding:14px;margin-top:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    form.grid{display:grid;grid-template-columns:1fr 220px;gap:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],input[type=number],select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    textarea{min-height:76px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+    .card{background:var(--card);border-radius:10px;overflow:hidden;padding:10px;position:relative}
+    .card img{
+      width:100%;
+      height:160px;
+      object-fit:contain;
+      border-radius:8px;
+      background:linear-gradient(90deg,#091224,#062033);
+    }
+    .card h3{margin:8px 0 2px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .small{font-size:13px;color:var(--muted)}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .owner{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    .actions{display:flex;gap:6px;margin-top:8px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px}
+    .hidden{display:none}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+    .row{display:flex;gap:8px}
+    .search-bar{margin:12px 0;display:flex;gap:6px}
+    .filters{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+    @media(max-width:700px){
+      form.grid{grid-template-columns:1fr}
+      .card img{height:140px; object-fit:contain;}
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <!-- ✅ شعار المتجر -->
+    <img src="Gemini_Generated_Image_y9ugncy9ugncy9ug.png" alt="Store Logo" style="max-height:60px; border-radius:12px;">
+    
+    <div>
+      <h1 id="site-title">متجر رايزو</h1>
+      <p class="lead">اعرض حيواناتك. السعر بوحدات <strong>Google Play</strong>. لا يتم معالجة المدفوعات هنا — فقط للإعلانات.</p>
+    </div>
+    <div class="top-actions">
+      <span class="chip">Owner: <span id="owner-name">RAIZO</span></span>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="Add listing">
+    <h2 style="margin:0 0 10px">إضافة إعلان حيوان</h2>
+    <form id="addForm" class="grid">
+      <div>
+        <label>اسم الحيوان</label>
+        <input id="petName" type="text" placeholder="مثال: Brainrot — Black" required />
+        <label style="margin-top:10px">الندرة / ملاحظات</label>
+        <input id="petRarity" type="text" placeholder="Legendary / Rare / Shiny" />
+        <label style="margin-top:10px">السعر (وحدات Google Play)</label>
+        <input id="petPrice" type="number" min="0" placeholder="مثال: 10" required />
+        <label style="margin-top:10px">الوصف</label>
+        <textarea id="petDesc" placeholder="تفاصيل صغيرة للمشتري"></textarea>
+
+        <!-- 🔥 هنا الكاتيجوري -->
+        <label style="margin-top:10px">القسم</label>
+        <select id="petCategory" required>
+          <option value="Steal a Brainrot">Steal a Brainrot</option>
+          <option value="Grow a Garden">Grow a Garden</option>
+          <option value="Blox Fruits">Blox Fruits</option>
+        </select>
+
+        <div style="margin-top:10px" class="row">
+          <button class="btn" type="submit">أضف الإعلان</button>
+          <button class="btn secondary" id="clearAll" type="button">مسح كل الإعلانات</button>
+        </div>
+        <p class="note">ملاحظة: استخدم أداة رفع الصور لإضافة لقطة الشاشة للحيوان. الإعلانات مخزنة محلياً في المتصفح.</p>
+      </div>
+
+      <div>
+        <label>رفع صورة الحيوان</label>
+        <input id="petImage" type="file" accept="image/*" />
+        <div style="margin-top:10px">
+          <div id="imagePreview" class="card hidden">
+            <img id="previewImg" src="" alt="preview" />
+            <div style="padding:8px">
+              <p id="previewName" class="small">معاينة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-label="Listings">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2 style="margin:0">الإعلانات</h2>
+      <div>
+        <input id="searchInput" type="text" class="search-bar" placeholder="ابحث عن Brainrot..." />
+        <button class="btn secondary" id="exportBtn">تصدير الإعلانات</button>
+        <button class="btn" id="importBtn">استيراد الإعلانات</button>
+        <input id="importFile" type="file" accept="application/json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- ✅ الفلاتر الجديدة -->
+    <div class="filters">
+      <select id="categoryFilter">
+        <option value="">كل الأقسام</option>
+        <option value="Steal a Brainrot">Steal a Brainrot</option>
+        <option value="Grow a Garden">Grow a Garden</option>
+        <option value="Blox Fruits">Blox Fruits</option>
+      </select>
+      <select id="priceSort">
+        <option value="">ترتيب السعر</option>
+        <option value="asc">من الأرخص للأغلى</option>
+        <option value="desc">من الأغلى للأرخص</option>
+      </select>
+    </div>
+
+    <div id="gallery" class="preview" style="margin-top:12px"></div>
+    <p class="note">تعليمات الدفع: أرسل كود Google Play إلى: <a href="mailto:raizostore04@gmail.com">raizostore04@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <small>للتواصل: <a href="mailto:raizostore04@gmail.com">raizostore04@gmail.com</a></small>
+  </footer>
+</div>
+
+<script>
+const LS_KEY = 'brainrot_listings_v5';
+const form = document.getElementById('addForm');
+const gallery = document.getElementById('gallery');
+const petImage = document.getElementById('petImage');
+const previewCard = document.getElementById('imagePreview');
+const previewImg = document.getElementById('previewImg');
+const previewName = document.getElementById('previewName');
+const searchInput = document.getElementById('searchInput');
+const petCategory = document.getElementById('petCategory');
+const categoryFilter = document.getElementById('categoryFilter');
+const priceSort = document.getElementById('priceSort');
+
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function localListings(){ 
+  try{ 
+    const data = JSON.parse(localStorage.getItem(LS_KEY))||[]; 
+    return Array.isArray(data)?data:[]; 
+  }catch(e){return[]} 
+}
+function saveListings(list){ 
+  if(Array.isArray(list)){
+    localStorage.setItem(LS_KEY, JSON.stringify(list)); 
+  }
+}
+
+function renderGallery(filter=''){
+  gallery.innerHTML='';
+  let list = localListings().filter(item => item.name.toLowerCase().includes(filter.toLowerCase()));
+
+  // ✅ فلتر الكاتيجوري
+  const selectedCategory = categoryFilter.value;
+  if(selectedCategory){
+    list = list.filter(item => item.category === selectedCategory);
+  }
+
+  // ✅ ترتيب الأسعار
+  if(priceSort.value === "asc"){
+    list.sort((a,b)=>a.price - b.price);
+  } else if(priceSort.value === "desc"){
+    list.sort((a,b)=>b.price - a.price);
+  }
+
+  if(!list.length){ gallery.innerHTML='<p class="note">لا يوجد إعلانات بعد!</p>'; return }
+
+  list.forEach((item, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = 
+      `<img src="${item.img||''}" alt="${escapeHtml(item.name)}" />
+      <div style="padding:8px">
+        <h3>${escapeHtml(item.name)} ${item.sold?' - Sold Out':''}</h3>
+        <p class="small">القسم: ${escapeHtml(item.category||'غير محدد')}</p>
+        <p class="small">${escapeHtml(item.rarity||'')}</p>
+        <div class="meta">
+          <div class="small">السعر: <strong>${item.price}</strong> وحدات GP</div>
+        </div>
+        <p class="note" style="margin-top:8px">${escapeHtml(item.desc||'')}</p>
+        <div class="actions">
+          <button class="btn secondary editBtn">Edit</button>
+          <button class="btn secondary soldBtn">${item.sold?'Undo Sold':'Sold Out'}</button>
+          <button class="btn secondary delBtn">Delete</button>
+        </div>
+      </div>`;
+    gallery.appendChild(card);
+
+    card.querySelector('.editBtn').onclick = ()=>{
+      document.getElementById('petName').value = item.name;
+      document.getElementById('petRarity').value = item.rarity;
+      document.getElementById('petPrice').value = item.price;
+      document.getElementById('petDesc').value = item.desc;
+      petCategory.value = item.category || "Steal a Brainrot";
+      previewImg.src = item.img;
+      previewCard.classList.remove('hidden');
+      const allListings = localListings();
+      allListings.splice(idx,1);
+      saveListings(allListings);
+      renderGallery(searchInput.value);
+    };
+
+    card.querySelector('.soldBtn').onclick = ()=>{
+      const allListings = localListings();
+      allListings[idx].sold = !allListings[idx].sold;
+      saveListings(allListings);
+      renderGallery(searchInput.value);
+    };
+
+    card.querySelector('.delBtn').onclick = ()=>{
+      if(confirm('هل تريد حذف هذا الإعلان؟')) {
+        const allListings = localListings();
+        allListings.splice(idx,1);
+        saveListings(allListings);
+        renderGallery(searchInput.value);
+      }
+    };
+  });
+}
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('petName').value.trim();
+  const rarity = document.getElementById('petRarity').value.trim();
+  const price = Number(document.getElementById('petPrice').value);
+  const desc = document.getElementById('petDesc').value.trim();
+  const category = petCategory.value;
+  const imgData = previewImg.src || '';
+  if(!name || isNaN(price)) return alert('يرجى إضافة اسم والسعر بشكل صحيح');
+  const list = localListings();
+  list.unshift({name,rarity,price,desc,category,img:imgData,sold:false,created:Date.now()});
+  saveListings(list);
+  renderGallery(searchInput.value);
+  form.reset();
+  previewImg.src='';
+  previewCard.classList.add('hidden');
+});
+
+petImage.addEventListener('change', ()=>{
+  const f = petImage.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    previewImg.src = reader.result;
+    previewName.textContent = f.name;
+    previewCard.classList.remove('hidden');
+  };
+  reader.readAsDataURL(f);
+});
+
+document.getElementById('clearAll').addEventListener('click', ()=>{
+  if(confirm('هل تريد حذف كل الإعلانات؟')){ localStorage.removeItem(LS_KEY); renderGallery(searchInput.value); }
+});
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(localListings(), null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'brainrot-listings.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('importBtn').addEventListener('click', ()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(Array.isArray(data)){
+        saveListings(data);
+        renderGallery(searchInput.value);
+        alert('تم استيراد الإعلانات بنجاح!');
+      } else alert('الملف غير صالح.');
+    } catch(err){ alert('خطأ في قراءة الملف.'); }
+  };
+  reader.readAsText(file);
+});
+
+searchInput.addEventListener('input', ()=>renderGallery(searchInput.value));
+categoryFilter.addEventListener('change', ()=>renderGallery(searchInput.value));
+priceSort.addEventListener('change', ()=>renderGallery(searchInput.value));
+window.addEventListener('DOMContentLoaded', ()=>renderGallery());
+</script>
+</body>
+</html>
